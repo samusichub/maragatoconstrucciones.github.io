@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="accets/img/WhatsApp Image 2026-10-30 at 21.12.24-Photoroom.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contacto · Construcciones Maragato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1f44; --blue:#1d4e89; --steel:#3a7bd5; --orange:#ff7a1a; --sand:#f4f7fb; --ink:#0d1b33;
+  --bg:#f4f7fb; --card:#ffffff; --text:#0d1b33; --muted:#4a5a78; --line:#d6deec;
+  /* Cambiá esta línea por tu imagen: url("mi-foto.jpg") */
+  --hero-img:none;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b1630;--card:#12254a;--text:#eef3fb;--muted:#a9b8d4;--line:#264373}
+}
+:root[data-theme="dark"]{--bg:#0b1630;--card:#12254a;--text:#eef3fb;--muted:#a9b8d4;--line:#264373}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{min-height:100%;background:var(--bg);color:var(--text);font-family:"Barlow",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:20}
+
+/* Header */
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);background:linear-gradient(90deg,rgba(10,31,68,.92),rgba(29,78,137,.88));backdrop-filter:blur(8px);animation:drop .8s cubic-bezier(.2,.8,.2,1) both}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.04em}
+.logo img{width:44px;height:44px;border-radius:50px;background:linear-gradient(135deg,var(--orange),#ffb347);display:grid;place-items:center;color:var(--navy);font-style:normal;font-size:1.2rem;animation:spin-in 1s .3s both}
+nav{display:flex;gap:clamp(12px,3vw,32px)}
+nav span{color:#dbe6f7;font-weight:500;font-size:.95rem;cursor:pointer;position:relative;padding:4px 0}
+nav span::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav span:hover::after{transform:scaleX(1)}
+a{text-decoration: none;}
+@media (max-width:420px){.logo b{display:none}nav span{font-size:.85rem}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 20px 70px;color:#fff;overflow:hidden;
+  background:url(accets/img/Constelación\ digital\ en\ red.png) center/cover no-repeat,linear-gradient(135deg,var(--navy),var(--blue) 60%,#2b6cb0);background-size:cover}
+.hero::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(180deg,rgba(10,31,68,.35),rgba(10,31,68,.7));animation:grid 24s linear infinite}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 9s ease-in-out infinite}
+.b1{width:260px;height:260px;background:var(--orange);top:12%;left:-60px}
+.b2{width:300px;height:300px;background:var(--steel);bottom:5%;right:-80px;animation-delay:-4s}
+.hero-in{position:relative;z-index:2}
+h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(3rem,15vw,9.5rem);line-height:.95;letter-spacing:.02em;display:flex;flex-wrap:wrap;justify-content:center;text-shadow:0 8px 30px rgba(0,0,0,.4)}
+h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg);animation:letter .7s cubic-bezier(.2,.9,.3,1.4) forwards}
+h1 span.dot{color:var(--orange)}
+.sub{margin-top:18px;font-size:clamp(1rem,3.5vw,1.35rem);color:#dbe6f7;opacity:0;animation:rise .8s 1.4s forwards}
+.scroll{position:absolute;bottom:26px;left:50%;width:26px;height:44px;border:2px solid #fff;border-radius:16px;transform:translateX(-50%);z-index:2;opacity:0;animation:rise .8s 1.8s forwards}
+.scroll::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--orange);animation:wheel 1.6s infinite}
+
+/* Contacto */
+.contact{position:relative;padding:clamp(48px,9vw,110px) clamp(16px,5vw,60px);background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--steel) 12%,var(--bg)))}
+.wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:start}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+h2{font-family:"Barlow Condensed",sans-serif;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:22px;max-width:46ch}
+.socials{display:grid;gap:14px}
+.sbtn{--c:#000;position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;color:#fff;text-decoration:none;font-weight:600;font-size:1.1rem;background:var(--c);box-shadow:0 10px 24px -10px var(--c);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;cursor:pointer;border:0;width:100%;text-align:left;font-family:inherit}
+.sbtn svg{width:34px;height:34px;fill:#fff;flex:none;transition:transform .4s}
+.sbtn small{display:block;font-weight:400;font-size:.82rem;opacity:.85}
+.sbtn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite}
+.sbtn:hover,.sbtn:focus-visible{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 30px -10px var(--c);outline:none}
+.sbtn:hover svg{transform:rotate(-12deg) scale(1.18)}
+.sbtn:active{transform:scale(.97)}
+.ig{--c:#d6249f;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5)}
+.fb{--c:#1877f2}
+.wa{--c:#25d366;animation:pulse 2.2s infinite}
+.sbtn:nth-child(2){--d:.15s}.sbtn:nth-child(3){--d:.3s}
+
+/* Formulario */
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 24px 50px -28px rgba(10,31,68,.55);position:relative;overflow:hidden}
+form::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--orange),var(--steel),var(--orange));background-size:200% 100%;animation:bar 4s linear infinite}
+form h3{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;margin-bottom:16px}
+.f{position:relative;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 14px;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:12px;transition:border-color .25s,box-shadow .25s,transform .25s}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,26,.22);transform:translateY(-2px)}
+.send{width:100%;padding:16px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:1.1rem;color:#fff;background:linear-gradient(135deg,#25d366,#128c4a);cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 12px 24px -10px #25d366;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.send svg{width:24px;height:24px;fill:#fff;transition:transform .35s}
+.send:hover{transform:translateY(-3px);box-shadow:0 18px 30px -10px #25d366}
+.send:hover svg{transform:translateX(6px) rotate(-10deg)}
+.send:active{transform:scale(.97)}
+.err{color:#d6336c;font-size:.85rem;margin-top:5px;display:none}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:#d6336c;animation:shake .4s}
+.f.bad .err{display:block}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;z-index:30;transition:transform .5s cubic-bezier(.2,.9,.3,1.3);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.left{transform:translateX(-50px)}.rv.right{transform:translateX(50px)}
+.rv.left.in,.rv.right.in{transform:none}
+
+@keyframes drop{from{transform:translateY(-100%)}}
+@keyframes spin-in{from{transform:rotate(-180deg) scale(0)}}
+@keyframes letter{to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-40px) translateX(20px)}}
+@keyframes grid{to{background-position:44px 44px,44px 44px,0 0}}
+@keyframes wheel{to{transform:translateY(16px);opacity:0}}
+@keyframes shine{0%,55%{left:-80%}100%{left:140%}}
+@keyframes pulse{0%{box-shadow:0 10px 24px -10px #25d366,0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 10px 24px -10px #25d366,0 0 0 16px rgba(37,211,102,0)}}
+@keyframes bar{to{background-position:200% 0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1 span,.rv,.sub,.scroll{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html"><div class="logo"><img src="accets/img/WhatsApp Image 2026-10-30 at 21.12.24-Photoroom.png">CONSTRUCCIONES MARAGATO</b></div></a>
+  <nav>
+    <a href="servicios.html"><span>Servicios</span></a>
+    <a href="galeria.html"><span>Galería</span></a>
+    <a href="contactos.html"><span>Contactos</span></a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-in">
+    <h1 id="title" aria-label="Contáctanos."></h1>
+    <p class="sub">Albañilería, plomería y electricidad. Contanos qué necesitás.</p>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2 class="rv left">Elegí cómo hablarnos</h2>
+      <p class="lead rv left" style="--d:.1s">Escribinos por tus redes o completá el formulario: te respondemos por WhatsApp.</p>
+      <div class="socials">
+        <a class="sbtn ig rv left" href="https://www.instagram.com/maragato_construccion/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.2 5.8a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg>
+          <span>INSTAGRAM<small>Mirá nuestros trabajos</small></span>
+        </a>
+        <a class="sbtn fb rv left" href="https://www.facebook.com/profile.php?id=61575766021246&sk=about" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg>
+          <span>FACEBOOK<small>Seguinos y opiná</small></span>
+        </a>
+        <a class="sbtn wa rv left" id="waDirect" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.200 14.100c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-2 .9-2.200.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.2.3.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.1.1.6-.1 1.200z"/></svg>
+          <span>WHATSAPP<small>Respondemos rápido</small></span>
+        </a>
+      </div>
+    </div>
+
+    <form id="form" class="rv right" novalidate>
+      <h3>Pedí tu presupuesto</h3>
+      <div class="f">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" placeholder="Tu nombre" autocomplete="name">
+        <div class="err">Escribí tu nombre.</div>
+      </div>
+      <div class="f">
+        <label for="tipo">Tipo de trabajo</label>
+        <select id="tipo">
+          <option value="">Elegí una opción</option>
+          <option>Albañilería</option>
+          <option>Plomería</option>
+          <option>Electricidad</option>
+          <option>Otros</option>
+        </select>
+        <div class="err">Elegí el tipo de trabajo.</div>
+      </div>
+      <div class="f">
+        <label for="desc">Descripción</label>
+        <textarea id="desc" placeholder="Contanos qué necesitás hacer"></textarea>
+        <div class="err">Describí brevemente el trabajo.</div>
+      </div>
+      <button class="send" type="submit">
+        <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+        Enviar por WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Cambiá este número (código de país + número, sin + ni espacios). Ej. Argentina: 5491112345678
+var WHATSAPP_NUMBER = "5491136300185";
+
+// Título animado letra por letra
+var t = document.getElementById("title");
+"CONTACTANOS".split("").forEach(function(ch, i){
+  var s = document.createElement("span");
+  s.textContent = ch;
+  if(ch === ".") s.className = "dot";
+  s.style.animationDelay = (0.2 + i * 0.07) + "s";
+  s.setAttribute("aria-hidden","true");
+  t.appendChild(s);
+});
+
+// Enlace directo de WhatsApp
+document.getElementById("waDirect").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hola Construcciones Maragato, quiero hacer una consulta.");
+
+// Animación al entrar en pantalla
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {threshold:.15});
+document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+// Formulario → WhatsApp
+var form = document.getElementById("form");
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("on");
+  setTimeout(function(){ el.classList.remove("on"); }, 3200);
+}
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var ids = ["nombre","tipo","desc"], ok = true;
+  ids.forEach(function(id){
+    var el = document.getElementById(id), box = el.parentNode;
+    box.classList.remove("bad");
+    if(!el.value.trim()){ ok = false; void box.offsetWidth; box.classList.add("bad"); }
+  });
+  if(!ok) return;
+  var msg = "Hola Construcciones Maragato, soy " + nombre.value.trim() + ".\n" +
+            "Tipo de trabajo: " + tipo.value + "\n" +
+            "Descripción: " + desc.value.trim();
+  toast("Abriendo WhatsApp…");
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  form.reset();
+});
+</script>
+</body>
+</html>
